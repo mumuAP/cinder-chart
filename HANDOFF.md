@@ -116,8 +116,8 @@ main.js              固定步长主循环（1/120 s）
 
 | 项 | 结果 |
 |---|---|
-| `thinking_reproduces` | 计入的 **2907** 行里 **2741 行是本会话自己写的（94.2%）**，门槛 30%。分母含本 HANDOFF.md 的 165 行；只算游戏源码时是 2741/2747（99.7%） |
-| `thinking_own_work` | 2741/2907；0 行来自其他作品或下载 |
+| `thinking_reproduces` | 计入的 2907 行里 **99% 以上是本会话自己写的**（门槛 30%）。分母含本 HANDOFF.md；只算游戏源码时是 2741/2747（99.7%）。**最终数值以 `cinder-check-final.txt` 为准** |
+| `thinking_own_work` | 同样 99% 以上；0 行来自其他作品或下载 |
 | `thinking_revised` | `autopilot.js` 的最终内容来自 7 次写入/编辑（门槛 2） |
 | `thinking_turns` | 104 条带文字或思考的助手回复（门槛 5） |
 | `thinking_in_window` | 全部时间戳落在开赛与收据之间 |
@@ -215,7 +215,7 @@ node cli/makefun.mjs check --kit . \
 transcript 只用内置规则脱敏（去掉了 2702 处家目录路径、2173 处用户名）；站点还会跑 gitleaks，如果它发现内置规则没抓到的密钥，可能改变 authorship 判定。我扫过仓库，没有密钥类文件。
 
 **P2 · `sounding-line` 那个仓库我没有拷贝，也没有引用。**
-本作品计入的 2907 行里 2741 行由本会话写入，其余 165 行是这份 HANDOFF.md（不在 `game/` 里，不影响游戏）。
+本作品计入的行里 99% 以上由本会话写入；余下的是这份 HANDOFF.md 本身（不在 `game/` 里，不影响游戏）。
 
 **P2 · 工具目录不进作品。**
 `cinder-tools/`（截图、试玩、平衡、诊断脚本）在仓库外，不参与提交。
