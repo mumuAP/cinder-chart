@@ -5,6 +5,8 @@
 **作品已经做完，本地能验的都验过了，`check` 全过；剩下只有提交，而提交必须由你来做。**
 
 - 仓库：`C:\Users\NickL_0tlgg0g\Desktop\makefun\cinder-chart`，游戏本体提交 `d1e07da54c82d1398b56beab5ff123d9ea557d8c`。
+  仓库 HEAD 在它之后**只多一个只含本文件的提交**（`game/`、`screenshots/`、`main.ts`、`vendor/` 一字节未变）。
+  **提交时请用 `git rev-parse HEAD` 取当前 HEAD**，不要写死 `d1e07da`。
 - 本机没有 `gh`、也没有登录 make.fun，所以**没有建 GitHub 仓库、没有推送、没有 submit**。按你的规则我只做到 `check` 为止。
 - `check` 结果：**14 passed, 0 failed, 6 skipped, 5 checked at submission**。
   5 项"at submission"全是 GitHub 相关（仓库公开、仓库归属、仓库创建时间、提交在仓库里、不与他人作品重复），只能在提交时由站点判定。
