@@ -116,8 +116,8 @@ main.js              固定步长主循环（1/120 s）
 
 | 项 | 结果 |
 |---|---|
-| `thinking_reproduces` | 计入的 2747 行里 **2741 行是本会话自己写的（99.7%）**，门槛 30% |
-| `thinking_own_work` | 2741/2747；0 行来自其他作品或下载 |
+| `thinking_reproduces` | 计入的 **2907** 行里 **2741 行是本会话自己写的（94.2%）**，门槛 30%。分母含本 HANDOFF.md 的 165 行；只算游戏源码时是 2741/2747（99.7%） |
+| `thinking_own_work` | 2741/2907；0 行来自其他作品或下载 |
 | `thinking_revised` | `autopilot.js` 的最终内容来自 7 次写入/编辑（门槛 2） |
 | `thinking_turns` | 104 条带文字或思考的助手回复（门槛 5） |
 | `thinking_in_window` | 全部时间戳落在开赛与收据之间 |
@@ -141,11 +141,11 @@ main.js              固定步长主循环（1/120 s）
 | 项 | 值 |
 |---|---|
 | 游戏本体提交 | `d1e07da54c82d1398b56beab5ff123d9ea557d8c` |
-| 仓库快照 | 35 个文件 / 864,964 字节 |
+| 仓库快照 | 36 个文件 / 879,272 字节（含本 HANDOFF.md；不含它时 35 个 / 864,964 字节） |
 | `game/` | 23 个文件 / 110,029 字节 |
 | `screenshots/` | 4 张 / 681,603 字节 |
 | dossier.json | 1,024,634 字节 |
-| transcript 包 | `C:\Users\NickL_0tlgg0g\Desktop\makefun\cinder-transcripts-113.tar.gz`，498,133 字节，sha256 `4126c9698f94adff064e99f215728a20af34a14a48a028759391b6fe92fb399a` |
+| transcript 包 | `C:\Users\NickL_0tlgg0g\Desktop\makefun\cinder-transcripts-113.tar.gz`（**最终包**）。字节数与 sha256 以最后一次 `bundle` 的输出为准——**只要仓库文件又动过，就必须重新 `bundle`**，否则新写的行在 transcript 里找不到，会被算成 absent |
 | `.makefun/owner.json` | `{"wallet": "Bdy2qBiuRy2rYwuoop57uzVVT5ASt5EcYkLb4bgMWhSQ"}` |
 | kit | level 113（已按 check 建议重新下载；旧的 level 108 留在 `space-kit/best-space-exploration-game-20261204-1200-kit-level108`） |
 
@@ -215,7 +215,7 @@ node cli/makefun.mjs check --kit . \
 transcript 只用内置规则脱敏（去掉了 2702 处家目录路径、2173 处用户名）；站点还会跑 gitleaks，如果它发现内置规则没抓到的密钥，可能改变 authorship 判定。我扫过仓库，没有密钥类文件。
 
 **P2 · `sounding-line` 那个仓库我没有拷贝，也没有引用。**
-本作品 2741/2747 行计入代码全部由本会话写入。
+本作品计入的 2907 行里 2741 行由本会话写入，其余 165 行是这份 HANDOFF.md（不在 `game/` 里，不影响游戏）。
 
 **P2 · 工具目录不进作品。**
 `cinder-tools/`（截图、试玩、平衡、诊断脚本）在仓库外，不参与提交。
