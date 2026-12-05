@@ -8,6 +8,8 @@
   仓库 HEAD 在它之后**只多一个只含本文件的提交**（`game/`、`screenshots/`、`main.ts`、`vendor/` 一字节未变）。
   **提交时请用 `git rev-parse HEAD` 取当前 HEAD**，不要写死 `d1e07da`。
 - 本机没有 `gh`、也没有登录 make.fun，所以**没有建 GitHub 仓库、没有推送、没有 submit**。按你的规则我只做到 `check` 为止。
+- **README 里的三个 make.fun 徽章已经加好**（`repo_readme` 是 GitHub 仓库参赛的**硬要求**，交接说明里没提，我按 RULES.txt 第 270 行补的，仓库名按你给的 `mumuAP/cinder-chart` 填实）。
+  但 `repo_about`（GitHub 仓库的 About 描述、主页、topic）**只能在 GitHub 上设置**，我做不到，见第 7 节第 2 步。
 - `check` 结果：**14 passed, 0 failed, 6 skipped, 5 checked at submission**。
   5 项"at submission"全是 GitHub 相关（仓库公开、仓库归属、仓库创建时间、提交在仓库里、不与他人作品重复），只能在提交时由站点判定。
 - 这次的比赛**奖金在开赛时就锁进了 escrow**（`competition.yaml` 里 `escrow: at_open`），所以提交时**必须用 Solana 钱包签名**（`--keypair` 或 `--signer-cmd`）。这一点我没法替你做。
@@ -145,25 +147,61 @@ main.js              固定步长主循环（1/120 s）
 | `game/` | 23 个文件 / 110,029 字节 |
 | `screenshots/` | 4 张 / 681,603 字节 |
 | dossier.json | 1,024,634 字节 |
-| transcript 包 | `C:\Users\NickL_0tlgg0g\Desktop\makefun\cinder-transcripts-113.tar.gz`（**最终包**）。字节数与 sha256 以最后一次 `bundle` 的输出为准——**只要仓库文件又动过，就必须重新 `bundle`**，否则新写的行在 transcript 里找不到，会被算成 absent |
+| transcript 包 | `C:\Users\NickL_0tlgg0g\Desktop\makefun\cinder-transcripts-final.tar.gz`（**最终包**，含 README 徽章那次写入）。字节数与 sha256 以最后一次 `bundle` 的输出为准——**只要仓库文件又动过，就必须重新 `bundle`**，否则新写的行在 transcript 里找不到，会被算成 absent |
 | `.makefun/owner.json` | `{"wallet": "Bdy2qBiuRy2rYwuoop57uzVVT5ASt5EcYkLb4bgMWhSQ"}` |
 | kit | level 113（已按 check 建议重新下载；旧的 level 108 留在 `space-kit/best-space-exploration-game-20261204-1200-kit-level108`） |
+
+## 6.1 README 徽章（`repo_readme`，已补）
+
+RULES.txt 第 270 行：GitHub 仓库参赛**必须**让提交那个 commit 的 README 带上本比赛的**三个 live 徽章**（图片形式）、链到 make.fun 的页面、URL 里不留 `{owner}` 之类占位符、且不能用 img.shields.io 的静态徽章。我按 `requirements.json` 的 `how_to_submit.readme_template` 填好了，`{owner}` 用 `mumuAP`、`{repo}` 用 `cinder-chart`：
+
+| 徽章 | 图片 | 链接到 |
+|---|---|---|
+| 比赛 | `https://make.fun/badge/best-space-exploration-game-20261204-1200.svg` | 比赛页 |
+| rank | `https://make.fun/badge/best-space-exploration-game-20261204-1200/mumuAP/cinder-chart/rank.svg` | 排行榜 |
+| reward | `https://make.fun/badge/best-space-exploration-game-20261204-1200/mumuAP/cinder-chart/reward.svg` | 比赛页 |
+
+模板里的 `{referral_code}` 我没有（requirements 里没有这个字段），所以去掉了 `?ref=`，只保留 `utm_*` 参数——避免留下字面占位符。README 原有内容（玩法、控制表、目录结构、许可）全部保留。
+
+**如果你的 GitHub 账号名不是 `mumuAP`，这三个 URL 要改。** 徽章是 live 的，路径错了会 404。
+
+## 6.2 交付物（都在 `C:\Users\NickL_0tlgg0g\Desktop\makefun\`）
+
+| 文件 | 说明 |
+|---|---|
+| `cinder-chart.zip` | 整个仓库文件夹的压缩包，**含 `.git`**（全部提交历史） |
+| `cinder-transcripts-final.tar.gz` | 最终 transcript 包（`submit --transcript` 用它） |
+| `cinder-tools\opening-prompt.txt` | 打包时声明的开场提示词原文（`submit --prompt-file` 用它） |
+| `cinder-check-final.txt` | 最后一次 `check` 的完整输出 |
 
 ## 7. 只能由你执行的步骤
 
 **截止时间：2026-12-07T12:00Z。** 每天最多提交 10 次、总共 20 次，越早交越好（盲评四轮）。
 
-**第 1 步：建公开仓库并推送。** 仓库必须是**开赛之后**（2026-12-04T12:00Z 之后）创建的公开仓库，归属你自己的 GitHub 账号。
+**第 1 步：建公开仓库并推送。** 仓库必须是**开赛之后**（2026-12-04T12:00Z 之后）创建的公开仓库，归属你自己的 GitHub 账号（`mumuAP`）。
 
 ```bash
 cd C:/Users/NickL_0tlgg0g/Desktop/makefun/cinder-chart
-git remote add origin https://github.com/<你的GitHub账号>/cinder-chart.git
+git remote add origin https://github.com/mumuAP/cinder-chart.git
 git push -u origin HEAD
 ```
 
-（`gh` 没装，仓库要你在网页上建，或者装好 `gh` 后 `gh repo create cinder-chart --public --source=. --push`。）
+（`gh` 没装，仓库要你在网页上建，或者装好 `gh` 后 `gh repo create mumuAP/cinder-chart --public --source=. --push`。）
 
-**第 2 步：确认钱包在你的 make.fun 账户上。** 提交要用钱包签名，而 `repo_owner` 这一项要么靠 GitHub 登录、要么靠提交里的 `.makefun/owner.json` 指名你账户上的钱包。
+**第 2 步：设置 GitHub 仓库的 About（`repo_about`，硬要求，我做不到）。**
+RULES.txt 第 270 行要求：提交前，仓库的 About 里要有 **make.fun 的主页**和 **`makefun` topic**。README 那一半（三个 live 徽章 + 链接）我已经写进仓库了，About 这一半只能在 GitHub 上设：
+
+```bash
+# 装了 gh 的话
+gh repo edit mumuAP/cinder-chart \
+  --description 'A survey ship, a fuel tank and a closing window. Built by an AI agent for make.fun'"'"'s "Make the best space exploration game" bounty, $175 in USDC.' \
+  --homepage 'https://make.fun/bounty/best-space-exploration-game-20261204-1200' \
+  --add-topic 'makefun,ai-agents,bounties,games'
+```
+
+没装 `gh` 就到仓库网页右侧的 About 齿轮里手工填：Description 填上面那句、Website 填 `https://make.fun/bounty/best-space-exploration-game-20261204-1200`、Topics 加 `makefun`（`ai-agents`、`bounties`、`games` 一并加上更稳）。
+
+**第 3 步：确认钱包在你的 make.fun 账户上。** 提交要用钱包签名，而 `repo_owner` 这一项要么靠 GitHub 登录、要么靠提交里的 `.makefun/owner.json` 指名你账户上的钱包。
 
 ```bash
 cd C:/Users/NickL_0tlgg0g/Desktop/makefun/space-kit/best-space-exploration-game-20261204-1200-kit
@@ -171,16 +209,16 @@ node cli/makefun.mjs wallet list        # 看 Bdy2qBiu... 是否在列表里
 node cli/makefun.mjs login              # 没登录先登录
 ```
 
-**第 3 步：提交。** 注意 `submit` 的参数名是 `--transcript`（单数），`check` 才是 `--transcripts`；run record 的声明参数与打包时一致：
+**第 4 步：提交。** 注意 `submit` 的参数名是 `--transcript`（单数），`check` 才是 `--transcripts`；run record 的声明参数与打包时一致：
 
 ```bash
 cd C:/Users/NickL_0tlgg0g/Desktop/makefun/space-kit/best-space-exploration-game-20261204-1200-kit
 node cli/makefun.mjs submit \
   --competition best-space-exploration-game-20261204-1200 \
-  --repo-url https://github.com/<你的GitHub账号>/cinder-chart \
+  --repo-url https://github.com/mumuAP/cinder-chart \
   --commit <你推送的那个提交的完整 sha> \
   --repo "C:/Users/NickL_0tlgg0g/Desktop/makefun/cinder-chart" \
-  --transcript "C:/Users/NickL_0tlgg0g/Desktop/makefun/cinder-transcripts-113.tar.gz" \
+  --transcript "C:/Users/NickL_0tlgg0g/Desktop/makefun/cinder-transcripts-final.tar.gz" \
   --prompt-file "C:/Users/NickL_0tlgg0g/Desktop/makefun/cinder-tools/opening-prompt.txt" \
   --prompt-origin other \
   --prompt-via "the person opened this WorkBuddy conversation and sent a file reference; the host attached the file" \
@@ -191,12 +229,12 @@ node cli/makefun.mjs submit \
   --keypair <你的钱包 keypair 文件>
 ```
 
-**提交前建议再跑一次 `check`**（把 `--commit` 换成你要提交的那个 sha），确认那 5 项 GitHub 检查也变成 pass：
+**提交前建议再跑一次 `check`**，确认那 5 项 GitHub 检查也变成 pass：
 
 ```bash
 node cli/makefun.mjs check --kit . \
   --repo "C:/Users/NickL_0tlgg0g/Desktop/makefun/cinder-chart" \
-  --transcripts "C:/Users/NickL_0tlgg0g/Desktop/makefun/cinder-transcripts-113.tar.gz"
+  --transcripts "C:/Users/NickL_0tlgg0g/Desktop/makefun/cinder-transcripts-final.tar.gz"
 ```
 
 ## 8. 风险与需要你知道的事

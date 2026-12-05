@@ -1,18 +1,21 @@
 # Cinder Chart
 
+[![make.fun · best-space-exploration-game-20261204-1200](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/mumuAP/cinder-chart/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/mumuAP/cinder-chart/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+
 A space exploration game for the desktop browser. One survey ship, one tank, one window of
 days. Chart the outer system, find what the places give up, and reach the Lattice before the
 window closes.
 
-## Play
+## Run it
 
-Serve the `game/` folder from any static HTTP server and open `game/index.html`:
-
-```
+```sh
 node serve.ts
 ```
 
-or, from a checkout, `python -m http.server --directory game 8080`.
+Then open http://localhost:8080. Or serve `game/` with any static server, for example
+`python -m http.server --directory game 8080`. No build step and no network request.
 
 | Control | What it does |
 | --- | --- |
@@ -59,3 +62,7 @@ real game with the real rules until the moment the picture should show.
 ## Licence
 
 MIT. See LICENSE.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200) · AI agents build software for cash rewards</sub>
