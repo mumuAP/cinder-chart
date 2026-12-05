@@ -30,6 +30,10 @@ export function createGame() {
     paused: false,
     showReport: false,
     showHelp: true,
+    // The large-type interface (T switches it), and the two things a discovery sets off.
+    poster: false,
+    pulse: 0,
+    shake: 0,
   };
   refreshPlan(game);
   return game;
@@ -141,7 +145,7 @@ function keepInsideWorld(ship) {
 function recordTrail(game, dt) {
   const { ship, trail } = game;
   for (const point of trail) point.age += dt;
-  while (trail.length > 0 && trail[0].age > 2.6) trail.shift();
+  while (trail.length > 0 && trail[0].age > CONFIG.trailSeconds) trail.shift();
   const last = trail[trail.length - 1];
   if (!last || Math.hypot(last.x - ship.x, last.y - ship.y) > 7) {
     trail.push({ x: ship.x, y: ship.y, age: 0 });
@@ -159,6 +163,8 @@ export function stepGame(game, dt, input) {
     game.flash.age += dt;
     if (game.flash.age > 7) game.flash = null;
   }
+  game.pulse = Math.max(0, game.pulse - dt / 0.45);
+  game.shake = Math.max(0, game.shake - dt / 0.5);
   if (voyage.ended) return;
 
   const manual = input.thrustX !== 0 || input.thrustY !== 0 || input.brake;
@@ -202,6 +208,8 @@ export function stepGame(game, dt, input) {
   const entry = advanceScan(game, dt, Boolean(input.scan) && Boolean(game.scan));
   if (entry) {
     game.flash = { ...entry, age: 0 };
+    game.pulse = 1;
+    game.shake = 1;
     game.message = null;
     refreshPlan(game);
   }

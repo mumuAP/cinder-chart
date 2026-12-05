@@ -13,10 +13,14 @@ import { spendFuel, spendSeconds } from './voyage.js';
 export function beginLeg(leg) {
   return {
     to: leg.to,
+    name: leg.name,
     targetX: leg.target.x,
     targetY: leg.target.y,
     speed: leg.speed,
     lane: leg.lane,
+    // The price the route card promised, kept so the chart can label the leg in flight.
+    fuel: leg.fuel,
+    days: leg.days,
     braking: false,
     arrived: false,
     dry: false,

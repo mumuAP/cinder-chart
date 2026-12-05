@@ -11,6 +11,7 @@ export function addLogEntry(voyage, entry) {
     text: entry.text,
     gain: entry.gain ?? 0,
     effect: entry.effect ?? '',
+    short: entry.short ?? '',
   });
 }
 

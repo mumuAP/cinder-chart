@@ -32,6 +32,10 @@ export const CONFIG = {
   scanRange: 95,
   dockGap: 55,
 
+  // How long the wake of the drive stays on the chart. Long enough that a coasting ship still
+  // shows the line it came along.
+  trailSeconds: 5,
+
   // What a discovered current does to the leg it runs along: the same burn carries you further
   // (less fuel) and the stream itself adds to your speed (fewer days).
   laneFuelFactor: 0.55,

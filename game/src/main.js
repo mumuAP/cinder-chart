@@ -61,6 +61,7 @@ const input = createInput(canvas, {
     }
     if (code === 'KeyR') newVoyage();
     else if (code === 'KeyC') recentreCamera(camera);
+    else if (code === 'KeyT') game.poster = !game.poster;
     else if (game.voyage.ended) return;
     else if (code === 'Enter') {
       recentreCamera(camera);
@@ -77,7 +78,8 @@ const input = createInput(canvas, {
       return 'briefing';
     }
     if (game.showReport) return 'report';
-    const id = buttonAt(hudLayout(width, height), x, y);
+    // The large-type interface has no button row: every click goes to the chart.
+    const id = game.poster ? null : buttonAt(hudLayout(width, height), x, y);
     if (id) {
       if (id !== 'scan') press(id);
       return id;
@@ -117,7 +119,7 @@ function draw() {
   hoverId = null;
   const pointer = input.pointer;
   if (pointer.x >= 0) {
-    const button = buttonAt(layout, pointer.x, pointer.y);
+    const button = game.poster ? null : buttonAt(layout, pointer.x, pointer.y);
     if (button) hoverId = button;
     else {
       const site = siteAt(game, camera, width, height, pointer.x, pointer.y);
@@ -125,8 +127,8 @@ function draw() {
     }
   }
   drawChart(ctx, game, camera, width, height, renderClock, hoverId);
-  drawMinimap(ctx, game, layout.minimap, camera, width, height);
-  drawHud(ctx, game, layout, hoverId, renderClock);
+  if (!game.poster) drawMinimap(ctx, game, layout.minimap, camera, width, height);
+  drawHud(ctx, game, layout, hoverId, renderClock, width, height);
   if (game.showHelp) drawBriefing(ctx, game, width, height);
   if (game.showReport) drawReport(ctx, game, width, height);
   if (game.paused) drawPaused();
@@ -157,7 +159,7 @@ camera.x = game.ship.x;
 camera.y = game.ship.y;
 
 if (shotName) {
-  const applied = applyShot(game, camera, shotName);
+  const applied = applyShot(game, camera, shotName, { width, height });
   if (applied) {
     posed = true;
     game.showHelp = false;

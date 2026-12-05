@@ -46,6 +46,7 @@ export function drawBriefing(ctx, game, width, height) {
     ['Hold SPACE', 'survey the place you are parked at. What you find changes the next leg.'],
     ['W A S D  /  X', 'fly by hand, or brake. Nothing slows you out here but your own drive.'],
     ['Three keys', 'the deep sites hold a phrase. The Lattice only answers to all three.'],
+    ['T', 'switch to the large-type interface and back.'],
   ];
   let rowY = y + 126;
   for (const [key, text] of rows) {
@@ -114,8 +115,8 @@ export function drawReport(ctx, game, width, height) {
     ctx.fillText(entry.title, x + 34, y + 340 + i * 18);
     ctx.font = '600 11px Consolas, "Courier New", monospace';
     ctx.textAlign = 'right';
-    ctx.fillStyle = entry.effect ? GOOD : DIM;
-    ctx.fillText(entry.effect || `+${entry.gain} data`, x + box.w - 34, y + 340 + i * 18);
+    ctx.fillStyle = entry.short ? GOOD : DIM;
+    ctx.fillText(entry.short || `+${entry.gain} data`, x + box.w - 34, y + 340 + i * 18);
     ctx.textAlign = 'left';
   });
 

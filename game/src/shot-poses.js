@@ -1,9 +1,13 @@
 // Staging for the screenshots. Each pose drives the real game with the real rules — the same
 // step function the keyboard uses — until the moment the picture should show, then places the
 // camera. Nothing here fakes a number or paints over the game.
+//
+// Every pose switches on the large-type interface, because a screenshot is read at a fraction
+// of its size and the small interface is unreadable there.
 
-import { addStop, clearRoute, engage, setMode, stepGame } from './simulate.js';
+import { addStop, engage, setMode, stepGame } from './simulate.js';
 import { siteById } from './chart-data.js';
+import { posterLayout } from './poster-hud.js';
 
 const STEP = 1 / 120;
 const IDLE = { thrustX: 0, thrustY: 0, brake: false, scan: false };
@@ -15,6 +19,10 @@ function until(game, test, limit = 900, input = IDLE) {
     stepGame(game, STEP, input);
   }
   return test();
+}
+
+function run(game, seconds, input = IDLE) {
+  for (let t = 0; t < seconds; t += STEP) stepGame(game, STEP, input);
 }
 
 function goTo(game, id) {
@@ -34,55 +42,72 @@ function flyAndSurvey(game, ids) {
   }
 }
 
-function aim(camera, x, y, zoom) {
-  camera.x = x;
-  camera.y = y;
+/**
+ * Put the camera so that a world point sits in the middle of the part of the window the
+ * panels leave clear, not in the middle of the window.
+ */
+function frame(camera, view, wx, wy, zoom) {
+  const layout = posterLayout(view.width, view.height);
+  const midY = layout.free.y + layout.free.h / 2;
   camera.zoom = zoom;
+  camera.x = wx;
+  camera.y = wy - (midY - view.height / 2) / zoom;
 }
 
-/** Braking into the ringed giant, with the rest of the plan still on the card. */
-function poseCover(game, camera) {
-  flyAndSurvey(game, ['shoal', 'bell']);
-  for (const id of ['tallow', 'kiln', 'anvil', 'orrery']) addStop(game, id);
+/** Still the frame: no flash, no shake, nothing half-faded. */
+function settle(game) {
+  game.pulse = 0;
+  game.shake = 0;
+  game.message = null;
+}
+
+/**
+ * The cover: the drive lighting for the first leg of a three-leg plan, the find that tuned it
+ * still on the banner, and the inner system pulled back far enough to show where the plan goes.
+ */
+function poseCover(game, camera, view) {
+  flyAndSurvey(game, ['shoal', 'bell', 'tallow']);
+  for (const id of ['kiln', 'anvil', 'orrery']) addStop(game, id);
   engage(game);
-  const target = siteById('tallow');
-  until(game, () => {
-    if (!game.leg) return true;
-    const d = Math.hypot(game.leg.targetX - game.ship.x, game.leg.targetY - game.ship.y);
-    return d < 250 && game.ship.burn > 1;
-  });
-  const ship = game.ship;
-  aim(camera, ship.x + (target.x - ship.x) * 0.46, ship.y + (target.y - ship.y) * 0.46, 0.92);
+  run(game, 0.32);
+  frame(camera, view, 2900, 1540, 0.36);
+  settle(game);
 }
 
-/** The chart pulled back, with a long plan on the card and the tank warning it carries. */
-function poseRoute(game, camera) {
-  flyAndSurvey(game, ['shoal', 'bell', 'tallow', 'kiln', 'anvil']);
+/**
+ * The choice: the same inner system, the plan priced at the fastest drive. Three stops, and the
+ * tank cannot pay for the third. The card says so in red and names what the slower drives would
+ * have cost instead.
+ */
+function poseRoute(game, camera, view) {
+  flyAndSurvey(game, ['shoal', 'bell', 'tallow']);
+  setMode(game, 'burn');
+  for (const id of ['anvil', 'orrery', 'harrow']) addStop(game, id);
+  frame(camera, view, 3400, 1580, 0.36);
   game.flash = null;
-  for (const id of ['gantry', 'orrery', 'harrow', 'quiet', 'saltmarsh', 'vespers']) addStop(game, id);
-  aim(camera, 3726, 1152, 0.55);
+  settle(game);
 }
 
-/** Mid-survey at the shattered moon: pulses closing, the arc filling, the readout answering. */
-function poseScan(game, camera) {
+/** Mid-survey at the shattered moon: pulses closing, the arc filling, the find decoding. */
+function poseScan(game, camera, view) {
   flyAndSurvey(game, ['shoal', 'bell', 'tallow', 'kiln']);
   goTo(game, 'anvil');
-  game.flash = null;
-  for (const id of ['orrery', 'harrow']) addStop(game, id);
-  until(game, () => game.scan && game.scan.progress > 0.62, 40, HOLD);
+  addStop(game, 'orrery');
+  until(game, () => game.scan && game.scan.progress > 0.68, 40, HOLD);
   const site = siteById('anvil');
-  aim(camera, (game.ship.x + site.x) / 2 + 60, (game.ship.y + site.y) / 2, 1.05);
+  frame(camera, view, site.x, site.y, 0.95);
+  settle(game);
 }
 
 /** The end of it: the Lattice lit, three keys in hand, and the log the voyage made. */
-function poseLattice(game, camera) {
+function poseLattice(game, camera, view) {
   setMode(game, 'cruise');
   flyAndSurvey(game, ['shoal', 'bell', 'tallow', 'kiln', 'anvil', 'orrery', 'harrow', 'choir', 'quiet']);
   goTo(game, 'lattice');
   surveyNow(game, 'lattice');
-  const site = siteById('lattice');
-  aim(camera, (game.ship.x + site.x) / 2 + 30, (game.ship.y + site.y) / 2 + 20, 1.0);
+  frame(camera, view, 4250, 1780, 0.32);
   game.showReport = false;
+  settle(game);
 }
 
 const POSES = {
@@ -95,11 +120,12 @@ const POSES = {
 export const SHOT_NAMES = Object.keys(POSES);
 
 /** Run a named pose. Returns the pose name, or null when the name is not one of ours. */
-export function applyShot(game, camera, name) {
+export function applyShot(game, camera, name, view) {
   const pose = POSES[name];
   if (!pose) return null;
   game.showHelp = false;
   game.message = null;
-  pose(game, camera);
+  game.poster = true;
+  pose(game, camera, view);
   return name;
 }

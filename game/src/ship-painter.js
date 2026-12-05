@@ -126,7 +126,7 @@ export function drawTrail(ctx, trail, toScreen, time) {
   for (let i = 1; i < trail.length; i++) {
     const a = trail[i - 1];
     const b = trail[i];
-    const life = Math.max(0, 1 - b.age / 2.6);
+    const life = Math.max(0, 1 - b.age / CONFIG.trailSeconds);
     if (life <= 0) continue;
     const pa = toScreen(a.x, a.y);
     const pb = toScreen(b.x, b.y);
@@ -161,35 +161,40 @@ export function drawShip(ctx, x, y, heading, power, time, scale = 1.25) {
 }
 
 /** The velocity vector: an arrow out of the ship showing where the drift is taking it. */
-export function drawVelocityVector(ctx, x, y, vx, vy, time) {
+export function drawVelocityVector(ctx, x, y, vx, vy, time, view = { k: 1, poster: false }) {
   const speed = Math.hypot(vx, vy);
-  if (speed < 1.5) return;
+  if (speed < 1.5) return null;
+  const { k, poster } = view;
   const ux = vx / speed;
   const uy = vy / speed;
-  const length = Math.min(120, 22 + speed * 2.2);
+  const length = Math.min(120, 22 + speed * 2.2) * (poster ? 1.5 : 1);
   const x1 = x + ux * length;
   const y1 = y + uy * length;
   ctx.save();
   ctx.strokeStyle = 'rgba(110,230,255,0.85)';
   ctx.fillStyle = 'rgba(110,230,255,0.9)';
-  ctx.lineWidth = 1.6;
-  ctx.setLineDash([5, 4]);
+  ctx.lineWidth = (poster ? 2.4 : 1.6) * k;
+  ctx.setLineDash([5 * k, 4 * k]);
   ctx.lineDashOffset = -time * 22;
   ctx.beginPath();
-  ctx.moveTo(x + ux * 26, y + uy * 26);
+  ctx.moveTo(x + ux * 26 * k, y + uy * 26 * k);
   ctx.lineTo(x1, y1);
   ctx.stroke();
   ctx.setLineDash([]);
   ctx.beginPath();
-  ctx.moveTo(x1 + ux * 7, y1 + uy * 7);
-  ctx.lineTo(x1 - uy * 4.5, y1 + ux * 4.5);
-  ctx.lineTo(x1 + uy * 4.5, y1 - ux * 4.5);
+  ctx.moveTo(x1 + ux * 7 * k, y1 + uy * 7 * k);
+  ctx.lineTo(x1 - uy * 4.5 * k, y1 - ux * 4.5 * k);
+  ctx.lineTo(x1 + uy * 4.5 * k, y1 + ux * 4.5 * k);
   ctx.closePath();
   ctx.fill();
-  ctx.font = '600 11px Consolas, "Courier New", monospace';
+  ctx.font = `600 ${Math.round((poster ? 18 : 11) * k)}px Consolas, "Courier New", monospace`;
   ctx.textAlign = 'left';
-  ctx.fillText(`${Math.round(speed)} u/s`, x1 + 9, y1 - 6);
+  const label = `${Math.round(speed)} u/s`;
+  const labelW = ctx.measureText(label).width;
+  const labelH = (poster ? 22 : 13) * k;
+  ctx.fillText(label, x1 + 9 * k, y1 - 6 * k);
   ctx.restore();
+  return { x: x1 + 9 * k, y: y1 - 6 * k - labelH * 0.8, w: labelW, h: labelH };
 }
 
 /** Full drive power as a 0..1 figure for the plume. */

@@ -4,6 +4,7 @@
 
 import { CONFIG, modeById } from './config.js';
 import { siteById } from './chart-data.js';
+import { drawPosterHud } from './poster-hud.js';
 
 const PANEL = 'rgba(6,11,20,0.88)';
 const EDGE = 'rgba(120,180,220,0.3)';
@@ -398,7 +399,11 @@ function drawFlash(ctx, game, layout) {
   ctx.restore();
 }
 
-export function drawHud(ctx, game, layout, hoverId, time) {
+export function drawHud(ctx, game, layout, hoverId, time, width, height) {
+  if (game.poster) {
+    drawPosterHud(ctx, game, width, height);
+    return;
+  }
   drawTopBar(ctx, game, layout);
   drawLogbook(ctx, game, layout);
   drawRouteCard(ctx, game, layout);
