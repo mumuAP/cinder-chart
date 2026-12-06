@@ -70,7 +70,7 @@ function poseCover(game, camera, view) {
   for (const id of ['kiln', 'anvil', 'orrery']) addStop(game, id);
   engage(game);
   run(game, 0.32);
-  frame(camera, view, 2900, 1540, 0.36);
+  frame(camera, view, 2760, 1580, 0.42);
   settle(game);
 }
 
@@ -83,7 +83,7 @@ function poseRoute(game, camera, view) {
   flyAndSurvey(game, ['shoal', 'bell', 'tallow']);
   setMode(game, 'burn');
   for (const id of ['anvil', 'orrery', 'harrow']) addStop(game, id);
-  frame(camera, view, 3400, 1580, 0.36);
+  frame(camera, view, 3150, 1620, 0.36);
   game.flash = null;
   settle(game);
 }
@@ -105,7 +105,7 @@ function poseLattice(game, camera, view) {
   flyAndSurvey(game, ['shoal', 'bell', 'tallow', 'kiln', 'anvil', 'orrery', 'harrow', 'choir', 'quiet']);
   goTo(game, 'lattice');
   surveyNow(game, 'lattice');
-  frame(camera, view, 4250, 1780, 0.32);
+  frame(camera, view, 5150, 2150, 0.80);
   game.showReport = false;
   settle(game);
 }

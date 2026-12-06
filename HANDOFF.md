@@ -2,23 +2,48 @@
 
 ## 0. 先说结论
 
-**作品已经做完，第 2 轮改完截图后本地能验的都验过了，`check` 只剩"没上传会话包"这一项（提交时自然会带上）；剩下只有提交，而提交必须由你来做。**
+**作品已经做完，第 3 轮改完截图后本地能验的都验过了，`check` 只剩"没上传会话包"这一项（提交时自然会带上）；剩下只有提交，而提交必须由你来做。**
 
 - 仓库：`C:\Users\NickL_0tlgg0g\Desktop\makefun\cinder-chart`。
   **提交时请用 `git rev-parse HEAD` 取当前 HEAD**，不要写死任何 sha——本轮又加了提交。
 - 本机没有 `gh`、也没有登录 make.fun，所以**没有建 GitHub 仓库、没有推送、没有 submit**。按你的规则我只做到 `check` 为止。
-- **README 里的三个 make.fun 徽章已经加好**（`repo_readme` 是 GitHub 仓库参赛的**硬要求**，交接说明里没提，我按 RULES.txt 第 270 行补的，仓库名按你给的 `mumuAP/cinder-chart` 填实）。本轮**没有动 README**。
+- **README 里的三个 make.fun 徽章已经加好**（`repo_readme` 是 GitHub 仓库参赛的**硬要求**，交接说明里没提，我按 RULES.txt 第 270 行补的，仓库名按你给的 `mumuAP/cinder-chart` 填实）。第 2、3 轮**都没有动 README**。
   但 `repo_about`（GitHub 仓库的 About 描述、主页、topic）**只能在 GitHub 上设置**，我做不到，见第 7 节第 2 步。
 - `check` 结果（带最终会话包）：见第 5 节；5 项"at submission"全是 GitHub 相关，只能在提交时由站点判定。
 - 这次的比赛**奖金在开赛时就锁进了 escrow**（`competition.yaml` 里 `escrow: at_open`），所以提交时**必须用 Solana 钱包签名**（`--keypair` 或 `--signer-cmd`）。这一点我没法替你做。
 
-## 0.1 第 2 轮改了什么（针对盲评第 203 名）
+## 0.0 排名怎么看（先看这段）
 
-第一轮 8,971 个作品里排第 203，胜率约 71%，有奖的是前 50 名。评委是 AI，**不玩游戏**，只看一张截图联系表（封面缩到 768×480 放上面，另三张很小排在下面）和一小段源码目录。所以这一轮**只改"评委看到的东西"**，规则、数值、玩法一个字没动。
+| | 名次 | 场子 | 百分位 |
+|---|---|---|---|
+| 第 1 轮 | 203 | 8,971 | 前 2.26% |
+| 第 2 轮（本文件上一版） | 285 | 14,403 | 前 1.98% |
+
+**名次数字掉了，但相对位置没掉**：场子从 8,971 涨到 14,403（+60%）。如果截图一点没改，按同样百分位名次应该掉到约 326。所以第 2 轮的方向大概率没有变差。
+
+**但真正要命的不是名次，是门槛**：规则写明决赛只取开发榜**前 200 名**进 heat，其余直接出局、不参与决赛、不拿奖；奖金只给前 50。285 名在 200 的线外。**这一轮的改动就是冲着"把画面从仪表盘变回游戏"去的。**
+
+**时间**：下一轮评审 cutoff 是 **2026-12-06T18:00Z**，比赛截止 **2026-12-07T12:00Z**；每个 UTC 日最多提交 10 次、全场 20 次。
+
+## 0.1 第 3 轮改了什么
+
+第 2 轮把界面做成了"顶栏 + 三块黑底面板"，吃掉约 55% 的画面，星图只剩中间一条——评委看到的是**一张 UI 截图**，不是**一个游戏**。这一轮把画面还回去：
+
+**P0 · HUD 改成压在场景上的两条半透明条。** 顶栏和底栏不再是实心黑块，而是渐变阴影 + 一条玻璃底栏（三栏之间用发丝线分隔），**场景铺满整个 720px**，字浮在场景上面，像真的平视显示器。字号一点没降（重要文字 26px、次要 18–20px）。
+
+**P0 · 镜头推近、飞船放大。** 封面 zoom 0.36 → 0.42，飞船图标放大到 3.0 倍并按镜头缩放自适应（拉远时自动收小，免得比小卫星还大）。封面里飞船带尾焰的轮廓是全图最显眼的东西。
+
+**P0 · 标签更克制。** 只有当天体中心落在空白带里才给它写名字（上一版会给屏幕外的天体留一个悬空标签）；候选位置从 4 个增加到 16 个（上下左右 + 四个斜向 + 外圈），所以 The Lattice 这种被飞船压住的地方也能找到位置写名字。
+
+**P1 · 结局镜头推近到 zoom 0.80。** The Lattice 点亮后的辉光和 12 道射线成为画面主体，飞船停在它的边缘，不再把发光体盖住。
+
+## 0.2 第 2 轮改了什么（针对盲评第 203 名）
+
+第一轮 8,971 个作品里排第 203，胜率约 71%，有奖的是前 50 名。评委是 AI，**不玩游戏**，只看一张截图联系表（封面缩到 768×480 放上面，另三张很小排在下面）和一小段源码目录。所以第 2 轮**只改"评委看到的东西"**，规则、数值、玩法一个字没动。
 
 **P0 · 重做封面。** 镜头拉远（zoom 0.36），一张图里同时有：带尾焰的飞船、7 个外观各不相同的地点、一条 3 段航线且**每段旁边都有燃料/天数标签**、一个刚落地 0.33 秒的发现横幅（`DISCOVERY · Ring-skim tuning — Every leg from here on costs 15% less fuel`）、放大后的燃料/天数/数据三个数字、只剩 2 条的日志。
 
-**P0 · 新增"大字号界面"（`game/src/poster-hud.js`）。** 原来的 HUD 字号是给 1280×720 全屏看的，缩到 768 宽就糊了。新界面只保留顶栏（四个大数字）+ 底部三块（发现横幅 / 航线卡 / 日志），把中间 1280×(108..564) 的整条带子留给星图；按 1280 宽算，重要文字 ≥22px、次要文字 ≥18px，最小字号地板 18px。按 `T` 可以在两种界面之间切换，**截图姿态自动打开大字号界面**。它读的是同一份航行/计划/日志数据，不改任何规则。
+**P0 · 新增"大字号界面"（`game/src/poster-hud.js`）。** 原来的 HUD 字号是给 1280×720 全屏看的，缩到 768 宽就糊了。新界面按 1280 宽算，重要文字 ≥22px、次要文字 ≥18px，最小字号地板 18px。按 `T` 可以在两种界面之间切换，**截图姿态自动打开大字号界面**。它读的是同一份航行/计划/日志数据，不改任何规则。
 
 **P0 · 标签不再互相压。** 新增 `game/src/label-placement.js`：地名标签、航线价格标签、洋流标签、扫描读数框都往一张"占位表"里登记矩形，后画的避开先画的，**放不进空白带就整个不画**（而不是硬塞进面板底下露出半个字）。修掉了上一版的五个硬伤：航线标签 1/2 互相压住、地名被价格标签盖掉、面板下方漏出地名、洋流标签被地名盖掉一半、状态行比标签框宽被屏幕边缘裁掉。
 
@@ -72,10 +97,10 @@
 
 | 文件 | 尺寸 / 大小 | 这一张只讲什么 |
 |---|---|---|
-| `screenshots/1-cover.jpg`（**封面**） | 1280×720 / 197 KiB | **一张图说清整个游戏**：带尾焰的飞船正飞向 Kiln（`FLYING TO KILN`）、7 个外观各异的地点（Rust Shoal 碎石群、带环的 Tallow、蓝灰的 Bellwether、赤红的 Kiln、灰岩 The Anvil、残骸 Orrery Wreck、带环的 Harrow）、3 段航线且每段旁边都有 `N · 燃料 · 天数` 标签、刚落地的 `DISCOVERY · Ring-skim tuning`、顶栏四个大数字（燃料 53/120、天数 97、数据 270、钥匙 0/3） |
-| `screenshots/2-route.jpg` | 1280×720 / 183 KiB | **航线抉择**：三段航线里第 3 段标红，航线卡红字 `TANK SHORT BY 19 FUEL`，并列出另两档速度的代价（`DRIFT 29f/80d · CRUISE 50f/46d`）——同一批停靠点，慢的省燃料、快的省天数 |
-| `screenshots/3-scan.jpg` | 1280×720 / 176 KiB | **扫描**：收拢的脉冲环、粗进度弧（68%）、读数框里正在逐字解码的发现名 `GRAVITY W···` |
-| `screenshots/4-lattice.jpg` | 1280×720 / 170 KiB | **结局**：The Lattice 持续点亮并射出 12 道光、三把钥匙 3/3、数据 1860、10 条发现日志、`THE LATTICE ANSWERED` |
+| `screenshots/1-cover.jpg`（**封面**） | 1280×720 / 186 KiB | **一张图说清整个游戏**：带尾焰的飞船正飞向 Kiln（`FLYING TO KILN`）、带环的 Tallow、蓝灰的 Bellwether、赤红的 Kiln、灰岩 The Anvil、带环的 Harrow、残骸 Orrery Wreck、3 段航线且每段旁边都有 `N · 燃料 · 天数` 标签、刚落地的 `DISCOVERY · Ring-skim tuning`、顶栏四个大数字（燃料 53/120、天数 97、数据 270、钥匙 0/3）。HUD 是压在场景上的半透明条，画面铺满整屏 |
+| `screenshots/2-route.jpg` | 1280×720 / 186 KiB | **航线抉择**：三段航线里第 3 段标红，航线卡红字 `TANK SHORT BY 19 FUEL`，并列出另两档速度的代价（`DRIFT 29f/80d · CRUISE 50f/46d`）——同一批停靠点，慢的省燃料、快的省天数 |
+| `screenshots/3-scan.jpg` | 1280×720 / 175 KiB | **扫描**：收拢的脉冲环、粗进度弧（68%）、读数框里正在逐字解码的发现名 `GRAVITY W···` |
+| `screenshots/4-lattice.jpg` | 1280×720 / 144 KiB | **结局**：镜头推近到 The Lattice，它持续点亮并射出 12 道光，飞船停在它边缘；三把钥匙 3/3、数据 1860、10 条发现日志、`THE LATTICE ANSWERED` |
 
 **缩到 768×480 后仍然读得清**：封面所有关键文字都能读；我用 `cinder-tools/judgeview.mjs` 按评委的排法拼了预览图逐张核过（预览图不在仓库里）。
 
@@ -134,16 +159,16 @@ main.js              固定步长主循环（1/120 s）
 `X` 停住 → 切三档速度 → 暂停/继续 → CALL TUG → `R` 重开 → **完整通关（扫满 10 处、The Lattice 应答、
 数据 1860、三把钥匙、剩 9.9 天）** → 报告页 → **外部请求 0** → **控制台报错与警告 0**。
 
-**P0 · 两次运行 `main.ts` 逐字节相同**：30 个文件、2,017,013 字节，`diff -r` 干净，两次的 `dossier.json`
-sha256 均为 `152bbf4155d3f71788680340511b9da36bbf94bf720e430ac1f39b0780089e4c`。
+**P0 · 两次运行 `main.ts` 逐字节相同**：30 个文件、1,935,622 字节，`diff -r` 干净，两次的 `dossier.json`
+sha256 均为 `66a31d17cc83035b9c46a1e48968b1b49b8c05f28d5aa2a3d6000963603743ae`。
 
 **P0 · `check`（level 126 的新 kit）**：不带会话包先跑了一次，**4 passed / 1 failed / 15 skipped**，
 唯一失败的是 `transcripts_present`（没上传会话包，提交时带上就过）；带最终会话包的那次结果见
-`cinder-check-r2-final.txt`。关键几项：
+`cinder-check-r3-final.txt`。关键几项：
 
 | 项 | 结果 |
 |---|---|
-| `thinking_reproduces` | 计入的行里 **绝大多数是本会话自己写的**（门槛 30%）。**最终数值以 `cinder-check-r2-final.txt` 为准** |
+| `thinking_reproduces` | 计入的行里 **绝大多数是本会话自己写的**（门槛 30%）。**最终数值以 `cinder-check-r3-final.txt` 为准** |
 | `thinking_own_work` | 同样；0 行来自其他作品或下载 |
 | `thinking_revised` | 多个文件的最终内容来自多次写入/编辑（门槛 2） |
 | `thinking_turns` | 远超 5 条带文字或思考的助手回复 |
@@ -158,8 +183,8 @@ sha256 均为 `152bbf4155d3f71788680340511b9da36bbf94bf720e430ac1f39b0780089e4c`
 - 2 万条随机计划：1491 条能通关（7.5%）—— 即乱走基本走不通，路线要算。
 
 **P1 · 静态合规**：`game/` 里没有 `http(s):`、`fetch`、`Worker`、`eval`、`document.cookie`、`localStorage`、
-`XMLHttpRequest`、`WebSocket`、`new Function`、裸模块说明符；`game/` 共 25 个文件 137,538 字节；
-`dossier.json` 1,135,777 字节（上限 1.5 MiB）。四张截图均 1280×720、≤ 256 KiB、文件名只用字母数字和 `._-`。
+`XMLHttpRequest`、`WebSocket`、`new Function`、裸模块说明符；`game/` 共 25 个文件 139,429 字节；
+`dossier.json` 1,089,009 字节（上限 1.5 MiB）。四张截图均 1280×720、≤ 256 KiB、文件名只用字母数字和 `._-`。
 
 **没跑的**：本地**没有分数**。`check` 自己写明："grading is the server's, not check's: there is no local grade of this competition, the server grades every entry"。
 
@@ -167,14 +192,14 @@ sha256 均为 `152bbf4155d3f71788680340511b9da36bbf94bf720e430ac1f39b0780089e4c`
 
 | 项 | 值 |
 |---|---|
-| 仓库快照 | 38 个文件（字节数见 `cinder-check-r2-final.txt` 的 `snapshot` 行——本文件自己也在快照里，写死会自指） |
-| `game/` | 25 个文件 / 137,538 字节 |
-| `screenshots/` | 4 张 / 743,698 字节 |
-| dossier.json | 1,135,777 字节 |
-| transcript 包 | `C:\Users\NickL_0tlgg0g\Desktop\makefun\cinder-transcripts-r2.tar.gz`（**第 2 轮的最终包**）。字节数与 sha256 以最后一次 `bundle` 的输出为准——**只要仓库文件又动过，就必须重新 `bundle`**，否则新写的行在 transcript 里找不到，会被算成 absent |
+| 仓库快照 | 38 个文件（字节数见 `cinder-check-r3-final.txt` 的 `snapshot` 行——本文件自己也在快照里，写死会自指） |
+| `game/` | 25 个文件 / 139,429 字节 |
+| `screenshots/` | 4 张 / 707,184 字节 |
+| dossier.json | 1,089,009 字节 |
+| transcript 包 | `C:\Users\NickL_0tlgg0g\Desktop\makefun\cinder-transcripts-r3.tar.gz`（**第 3 轮的最终包**）。字节数与 sha256 以最后一次 `bundle` 的输出为准——**只要仓库文件又动过，就必须重新 `bundle`**，否则新写的行在 transcript 里找不到，会被算成 absent |
 | `.makefun/owner.json` | `{"wallet": "Bdy2qBiuRy2rYwuoop57uzVVT5ASt5EcYkLb4bgMWhSQ"}`（本轮未改） |
 | README | 本轮未改（三个 live 徽章仍在） |
-| kit | **level 126**（第 2 轮按 check 的提示重新下载；旧的 level 125 留在 `space-kit/best-space-exploration-game-20261204-1200-kit-level125`） |
+| kit | **level 126**（第 2 轮按 check 的提示重新下载，本轮沿用；旧的 level 125 留在 `space-kit/best-space-exploration-game-20261204-1200-kit-level125`） |
 
 ## 6.1 README 徽章（`repo_readme`，已补）
 
@@ -194,10 +219,10 @@ RULES.txt 第 270 行：GitHub 仓库参赛**必须**让提交那个 commit 的 
 
 | 文件 | 说明 |
 |---|---|
-| `cinder-chart-r2.zip` | 整个仓库文件夹的压缩包，**含 `.git`**（全部提交历史） |
-| `cinder-transcripts-r2.tar.gz` | 第 2 轮的最终 transcript 包（`submit --transcript` 用它） |
+| `cinder-chart-r3.zip` | 整个仓库文件夹的压缩包，**含 `.git`**（全部提交历史） |
+| `cinder-transcripts-r3.tar.gz` | 第 3 轮的最终 transcript 包（`submit --transcript` 用它） |
 | `cinder-tools\opening-prompt.txt` | 打包时声明的开场提示词原文（`submit --prompt-file` 用它） |
-| `cinder-check-r2-final.txt` | 最后一次 `check`（带最终会话包）的完整输出 |
+| `cinder-check-r3-final.txt` | 最后一次 `check`（带最终会话包）的完整输出 |
 
 ## 7. 只能由你执行的步骤
 
@@ -243,7 +268,7 @@ node cli/makefun.mjs submit \
   --repo-url https://github.com/mumuAP/cinder-chart \
   --commit <你推送的那个提交的完整 sha> \
   --repo "C:/Users/NickL_0tlgg0g/Desktop/makefun/cinder-chart" \
-  --transcript "C:/Users/NickL_0tlgg0g/Desktop/makefun/cinder-transcripts-r2.tar.gz" \
+  --transcript "C:/Users/NickL_0tlgg0g/Desktop/makefun/cinder-transcripts-r3.tar.gz" \
   --prompt-file "C:/Users/NickL_0tlgg0g/Desktop/makefun/cinder-tools/opening-prompt.txt" \
   --prompt-origin other \
   --prompt-via "the person opened this WorkBuddy conversation and sent a file reference; the host attached the file" \
@@ -259,7 +284,7 @@ node cli/makefun.mjs submit \
 ```bash
 node cli/makefun.mjs check --kit . \
   --repo "C:/Users/NickL_0tlgg0g/Desktop/makefun/cinder-chart" \
-  --transcripts "C:/Users/NickL_0tlgg0g/Desktop/makefun/cinder-transcripts-r2.tar.gz"
+  --transcripts "C:/Users/NickL_0tlgg0g/Desktop/makefun/cinder-transcripts-r3.tar.gz"
 ```
 
 ## 8. 风险与需要你知道的事

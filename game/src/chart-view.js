@@ -299,6 +299,8 @@ function drawSiteMarkers(ctx, game, toScreen, camera, time, hoverId, view) {
     const p = toScreen(site.x, site.y);
     const r = Math.max(18, site.radius * zoom);
     if (p.x < -r - 60 || p.y < -r - 60 || p.x > ctx.canvas.width + r + 60 || p.y > ctx.canvas.height + r + 60) continue;
+    // A name is only worth printing when the place it belongs to is in the clear band.
+    if (poster && (p.x < free.x - 20 || p.y < free.y - 20 || p.x > free.x + free.w + 20 || p.y > free.y + free.h + 20)) continue;
     const surveyed = voyage.surveyed.includes(site.id);
     const onRoute = game.route.indexOf(site.id);
     const hovered = hoverId === site.id;
@@ -324,12 +326,18 @@ function drawSiteMarkers(ctx, game, toScreen, camera, time, hoverId, view) {
     let spot = null;
     if (poster) {
       const clampX = (x) => Math.max(free.x + 6 * k, Math.min(free.x + free.w - boxW - 6 * k, x));
-      const candidates = [
-        { x: clampX(p.x - boxW / 2), y: p.y + r + gap, w: boxW, h: boxH },
-        { x: clampX(p.x - boxW / 2), y: p.y - r - gap - boxH, w: boxW, h: boxH },
-        { x: p.x + r + gap, y: p.y - boxH / 2, w: boxW, h: boxH },
-        { x: p.x - r - gap - boxW, y: p.y - boxH / 2, w: boxW, h: boxH },
-      ];
+      // Below, above, right, left, then the four diagonals, then a second ring further out:
+      // a name always finds somewhere that is not on the ship or on another name.
+      const DIRS = [[0, 1], [0, -1], [1, 0], [-1, 0], [0.72, 0.72], [-0.72, 0.72], [0.72, -0.72], [-0.72, -0.72]];
+      const candidates = [];
+      for (const ring of [0, 44 * k]) {
+        for (const [fx, fy] of DIRS) {
+          const reach = r + gap + ring;
+          const ax = p.x + fx * (reach + Math.abs(fx) * boxW * 0.5);
+          const ay = p.y + fy * (reach + Math.abs(fy) * boxH * 0.5);
+          candidates.push({ x: clampX(ax - boxW / 2), y: ay - boxH / 2, w: boxW, h: boxH });
+        }
+      }
       spot = firstClear(candidates, free, taken, 4 * k);
       if (!spot) continue;
       claim(view, spot);
@@ -407,9 +415,10 @@ export function drawChart(ctx, game, camera, width, height, time, hoverId) {
   const segments = drawRoute(ctx, game, toScreen, camera, view);
   drawBodies(ctx, game, toScreen, camera);
   drawAnswered(ctx, game, toScreen, camera, time, view);
-  // The ship claims its patch of chart before any name or price is placed.
-  const shipScale = (poster ? 2.1 : 1.25) * k;
-  claim(view, { x: shipScreen.x - 46 * shipScale, y: shipScreen.y - 34 * shipScale, w: 92 * shipScale, h: 68 * shipScale });
+  // The ship claims its patch of chart before any name or price is placed. It is drawn at a
+  // fixed size on screen, so on a pulled-back chart it would otherwise dwarf a small moon.
+  const shipScale = (poster ? Math.max(2.0, Math.min(3.0, camera.zoom * 7.2)) : 1.25) * k;
+  claim(view, { x: shipScreen.x - 42 * shipScale, y: shipScreen.y - 26 * shipScale, w: 84 * shipScale, h: 52 * shipScale });
   drawSiteMarkers(ctx, game, toScreen, camera, time, hoverId, view);
   drawTrail(ctx, game.trail ?? [], toScreen, time);
   drawShip(ctx, shipScreen.x, shipScreen.y, game.ship.heading, plumePower(game.ship), time, shipScale);
